@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SahiDoctor — Pitch Deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", "Inter", Roboto, "Noto Sans", sans-serif; color: #0b1b1a; background: #fff; }
+  .slide { width: 1280px; height: 720px; padding: 56px 72px; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0e7c70; }
+  h1 { font-size: 44px; line-height: 1.1; letter-spacing: -.02em; margin-top: 10px; }
+  h2 { font-size: 20px; margin-bottom: 8px; color: #0a5c54; }
+  p, li { font-size: 19px; line-height: 1.45; color: #1f2f2e; }
+  ul { padding-left: 22px; }
+  li { margin: 5px 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 26px; align-items: start; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 26px; }
+  .box { border: 1px solid #dbe5e3; border-radius: 14px; padding: 20px 22px; background: #f6f9f8; }
+  .box p, .box li { font-size: 17px; }
+  .lead { font-size: 22px; margin-top: 16px; max-width: 1050px; }
+  .foot { position: absolute; bottom: 26px; left: 72px; right: 72px; display: flex; justify-content: space-between; font-size: 13px; color: #6b7c7a; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #dbe5e3; font-size: 15.5px; line-height: 1.35; vertical-align: top; }
+  th { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #6b7c7a; }
+  td:first-child { font-weight: 700; width: 17%; }
+  .title { background: linear-gradient(135deg, #0e7c70 0%, #0a403b 100%); color: #fff; justify-content: center; }
+  .title h1 { font-size: 72px; color: #fff; }
+  .title p { color: rgba(255,255,255,.88); font-size: 26px; }
+  .title .kicker { color: #8ee3d6; }
+  .title .foot { color: rgba(255,255,255,.7); }
+  .quote { border-left: 5px solid #0e7c70; padding: 8px 0 8px 18px; margin-top: 14px; font-size: 19px; font-style: italic; }
+  .num { font-size: 34px; font-weight: 800; color: #0e7c70; display: block; }
+  .tag { display: inline-block; background: #e6f5f2; color: #0a5c54; font-weight: 700; font-size: 14px; border-radius: 8px; padding: 4px 10px; margin: 3px 4px 0 0; }
+  .red { color: #b42318; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <p class="kicker">Scaler × Wispr Flow · Build for Bharat · Round 2 · Healthcare access</p>
+  <h1 style="margin-top:18px">SahiDoctor</h1>
+  <p style="margin-top:14px; max-width:980px">Speak your health problem in your own language. SahiDoctor works out which kind of doctor you need, shows real doctors near you with free slots, books the visit, and gives the doctor a clean English summary.</p>
+  <p style="margin-top:26px; font-size:20px">Voice-first · 11 Indian languages · hands-free conversation · works with no API keys</p>
+  <div class="foot"><span>github.com/Hiteshldt/sahidoctor</span><span>Run: docker compose up → http://localhost:3000</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">The problem</p>
+  <h1>People know what hurts. They don’t know which doctor to see.</h1>
+  <div class="cols">
+    <div>
+      <p>A patient in a Tier-2/3 town says <b>“teen din se khane ke baad pet mein jalan hai”</b>. Doctor apps expect them to search for “Gastroenterologist”, in English, and pick from a list.</p>
+      <ul style="margin-top:14px">
+        <li>They guess, or go to whoever is nearest. The wrong specialist means a wasted ₹300–800 fee, half a day of travel and delayed care.</li>
+        <li>Elderly people, caregivers and anyone not comfortable typing in English are shut out of booking apps entirely.</li>
+        <li>Doctors get rushed, unclear histories: the patient’s story in another language, with no duration or severity.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Why it matters in India</h2>
+      <ul>
+        <li><b>958M</b> internet users; <b>98%</b> consume content in Indian languages (IAMAI–Kantar 2025)</li>
+        <li><b>548M</b> rural internet users</li>
+        <li><b>149M+</b> people aged 60+ (UNFPA 2023)</li>
+        <li><b>66%</b> of specialised outpatient care is paid out-of-pocket (NHA 2023–24)</li>
+        <li><b>80%</b> shortfall of specialists in rural CHCs (MoHFW 2022–23)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>SahiDoctor</span><span>2 · Problem</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">The solution</p>
+  <h1>Talk to SahiDoctor like you’d talk to a compounder at the clinic.</h1>
+  <div class="cols3">
+    <div class="box"><span class="num">1</span><h2>Speak, hands-free</h2><p>Tap the glowing mic once and describe the problem in Hindi, Hinglish, English or 8 regional languages. SahiDoctor reads back what it heard and asks at most two short follow-ups (how long? how bad?). The mic reopens by itself after each question, so no tapping. If the patient switches language mid-way, it answers in the new language.</p></div>
+    <div class="box"><span class="num">2</span><h2>Right specialist, in plain words</h2><p>“You should see a Pet ke doctor (Gastroenterologist)” plus a one-line reason in the patient’s language, spoken aloud. Every turn first passes an offline emergency check: chest pain, stroke signs or self-harm go straight to 108 / 112 / Tele-MANAS.</p></div>
+    <div class="box"><span class="num">3</span><h2>Book, and brief the doctor</h2><p>Nearby doctors of that specialty with fee, rating, distance and real free slots. Book with UPI, card or pay at clinic. The doctor gets an <b>English OPD brief</b>: complaint, duration, severity, the patient’s own words. It can be shared on WhatsApp or printed.</p></div>
+  </div>
+  <p class="quote">“mere daant mein teen din se bahut tez dard hai” → Dentist · Dr. Imran Gill, 1.6 km, ₹300, tomorrow 9:00 AM → booked → brief sent.</p>
+  <div class="foot"><span>SahiDoctor</span><span>3 · Solution</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">Who it’s for</p>
+  <h1>Patients who don’t speak “specialist”, and the clinics that serve them.</h1>
+  <div class="cols">
+    <div class="box">
+      <h2>Patients (primary)</h2>
+      <ul>
+        <li>Non-English speakers in Tier-2/3 towns and villages: hundreds of millions of the 548M rural internet users</li>
+        <li>Elderly people (149M+ aged 60+) and the family members who book for them</li>
+        <li>Anyone with low literacy: they can use it entirely by voice</li>
+        <li>Pet owners and farmers: it also routes to the animal doctor (“meri gaay bimar hai”)</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Doctors and clinics (secondary, and who pays)</h2>
+      <ul>
+        <li><b>Doctors:</b> a day queue with each patient’s reason for visit, their own slots and leave, and their earnings</li>
+        <li><b>Front desk:</b> check-in queue, and walk-in or phone bookings into the same real slots</li>
+        <li><b>Clinic / hospital admin:</b> doctors, fees, timings, all bookings, collections and payouts</li>
+        <li>Small clinics with no software of their own can run their day from one simple screen</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>SahiDoctor</span><span>4 · Users</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">What we built (working today)</p>
+  <h1>One patient app and one partner portal, in one Docker container.</h1>
+  <div class="cols">
+    <div>
+      <h2>Patient app: phone-first, full website on desktop</h2>
+      <ul>
+        <li>Hands-free voice conversation with automatic language switching</li>
+        <li>11 languages: <span class="tag">English</span><span class="tag">हिंदी</span><span class="tag">Hinglish</span><span class="tag">বাংলা</span><span class="tag">मराठी</span><span class="tag">தமிழ்</span><span class="tag">తెలుగు</span><span class="tag">ગુજરાતી</span><span class="tag">ಕನ್ನಡ</span><span class="tag">മലയാളം</span><span class="tag">ਪੰਜਾਬੀ</span></li>
+        <li>Find doctors with filters, doctor profiles, live slot picker, checkout, my bookings</li>
+        <li>English OPD brief: share on WhatsApp, copy or print</li>
+        <li>Emergency screen with one-tap 108 / 112 / Tele-MANAS 14416</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Partner portal (/partner): 3 roles</h2>
+      <ul>
+        <li>Doctor, clinic front desk and clinic admin, each with its own scoped view</li>
+        <li>Changes the admin makes (fees, hours, leave, hiding a doctor) show up in the patient app instantly</li>
+        <li>Bookings flow both ways: app bookings appear in the clinic queue; walk-ins take real slots</li>
+      </ul>
+      <h2 style="margin-top:18px">Engineering</h2>
+      <ul>
+        <li>Next.js + TypeScript · ~8,600 lines of our own code · 116 unit tests</li>
+        <li><b>docker compose up</b> starts everything with <b>no keys</b>; optional keys only make it smarter</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>SahiDoctor</span><span>5 · Product</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">What it depends on, and what happens if a dependency fails or gets costly</p>
+  <h1 style="font-size:38px">Every outside service is optional. The core works offline for free.</h1>
+  <table>
+    <tr><th>Layer</th><th>Default (free)</th><th>Optional upgrade</th><th>If it gets costly or stops working</th></tr>
+    <tr><td>Speech → text</td><td>Browser Web Speech API built into Chrome / Android, free</td><td>Sarvam Saarika (tuned for Indian languages); self-hosted Whisper</td><td>Fall back to the browser; typing and keyboard dictation (Gboard, Wispr Flow) always work</td></tr>
+    <tr><td>Text → speech</td><td>Browser voices, ranked best-first (Google / Edge Natural / Apple Enhanced)</td><td>Sarvam Bulbul natural Indian voices</td><td>Answers are always shown on screen; if there’s no voice for a language, it stays silent instead of mispronouncing</td></tr>
+    <tr><td>Understanding</td><td><b>Offline rules engine</b>: 11-language symptom glossary, instant, ₹0, handles common complaints</td><td>LLM via OpenRouter (free models today), OpenAI or Gemini, used only for complex sentences, with a 12-second limit</td><td>The rules engine keeps answering; switch to any OpenAI-compatible or local model through one environment variable</td></tr>
+    <tr><td>Emergency check</td><td>Offline red-flag detector runs before any AI, on every turn</td><td>None needed</td><td>Never depends on the network</td></tr>
+    <tr><td>Hosting and data</td><td>One Docker container; prototype data lives on the device</td><td>Postgres + phone-OTP sign-in for production</td><td>Standard, portable stack: any cloud or a ₹500/month VPS</td></tr>
+  </table>
+  <div class="foot"><span>SahiDoctor</span><span>6 · Dependencies</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">Safety: what we do and don’t do</p>
+  <h1>A router, not a doctor.</h1>
+  <div class="cols">
+    <div class="box">
+      <h2>We do</h2>
+      <ul>
+        <li>Tell people <b>which kind of doctor</b> to see first, in plain words in their own language</li>
+        <li>Send unclear or mixed symptoms to a <b>General Physician</b> rather than guess</li>
+        <li>Catch emergencies offline, every turn (chest pain, stroke signs, heavy bleeding, self-harm) and show <b>108 / 112 / Tele-MANAS</b></li>
+        <li>Show “Routing guidance, not a diagnosis” on every answer</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>We don’t</h2>
+      <ul>
+        <li>Diagnose, prescribe or suggest medicines</li>
+        <li>Send symptoms to any AI model unless a key is added; with no keys, understanding runs fully offline (listening uses the browser’s built-in speech engine)</li>
+        <li>Pretend demo doctors are real: the prototype uses demo data and illustrated avatars</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>SahiDoctor</span><span>7 · Safety</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">Launch plan</p>
+  <h1>Start at the clinic reception desk. Grow through WhatsApp.</h1>
+  <div class="cols3">
+    <div class="box"><h2>Phase 1 · Pilot (0–3 months)</h2><ul><li>15–20 clinics in 2 Tier-2/3 towns</li><li>Onboard each clinic on the partner portal in a day; a QR code at reception (“Bolkar doctor dhundein”)</li><li>Front desk books walk-ins in the same system, so every clinic adds its existing patients</li></ul></div>
+    <div class="box"><h2>Phase 2 · Spread (3–9 months)</h2><ul><li>Every OPD brief shared on WhatsApp carries a link back: each share is a demo</li><li>Partner with ASHA workers and pharmacies, who already guide patients to doctors</li><li>Add Sarvam voices and more dialects</li></ul></div>
+    <div class="box"><h2>Phase 3 · Scale (9–18 months)</h2><ul><li>Android app (PWA already installable)</li><li>Hospital chains on the multi-branch admin</li><li>Revenue: ₹19 booking fee per online booking; clinics pay nothing to start. A paid tier comes later (analytics, SMS reminders).</li></ul></div>
+  </div>
+  <p class="lead"><b>Pilot targets (90 days):</b> ≥85% of patients routed to the right specialist first time · ≥80% of voice conversations completed by non-English users · ≥60% of doctors using the OPD brief · fewer wasted visits.</p>
+  <div class="foot"><span>SahiDoctor</span><span>8 · Launch</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide title">
+  <p class="kicker">Try it</p>
+  <h1 style="font-size:56px; margin-top:14px">git clone github.com/Hiteshldt/sahidoctor<br />docker compose up</h1>
+  <p style="margin-top:22px">Open http://localhost:3000 on a phone-sized window. Tap the glowing mic, or “Try a demo” on Home. For the partner portal, open /partner and use the demo PIN shown on the sign-in screen.</p>
+  <p style="margin-top:22px">No keys needed. Add OPENROUTER_API_KEY or SARVAM_API_KEY in .env (see .env.example) for smarter understanding and natural Indian voices.</p>
+  <div class="foot"><span>SahiDoctor · Voice-first healthcare routing for Bharat</span><span>9</span></div>
+</section>
+
+</body>
+</html>
