@@ -282,6 +282,22 @@ export interface PhraseHit {
  * with at most `maxGap` unrelated tokens between consecutive ones
  * (so "chhati mein bahut tez dard" still matches "chhati dard").
  */
+/** Words patients put inside a complaint to say how long / how bad: "daant mein teen din se bahut tez dard". */
+const FILLER_WORDS = ['se', 'din', 'dino', 'dinon', 'hafte', 'hafta', 'mahine', 'mahina', 'saal', 'ek', 'do', 'teen', 'char', 'paanch', 'bahut', 'tez', 'zyada', 'jyada', 'thoda', 'halka', 'kaafi', 'raat', 'subah', 'sham', 'aaj', 'kal', 'parso', 'ho', 'raha', 'rahi', 'rahe', 'hai', 'very', 'since', 'for', 'days', 'day', 'week', 'weeks', 'bad', 'severe', 'mild', 'two', 'three', 'four'];
+let fillerSet: Set<string> | null = null;
+function isFiller(token: string): boolean {
+  if (/^\d+$/.test(token)) return true;
+  fillerSet ??= new Set(FILLER_WORDS.flatMap((w) => tokenize(w, true)));
+  return fillerSet.has(token);
+}
+
+const BREAK_WORDS = ['lekin', 'magar', 'par', 'but', 'however', 'theek', 'thik', 'fine', 'normal', 'okay'];
+let breakSet: Set<string> | null = null;
+function isBreak(token: string): boolean {
+  breakSet ??= new Set(BREAK_WORDS.flatMap((w) => tokenize(w, true)));
+  return breakSet.has(token);
+}
+
 export function findPhrase(inputTokens: string[], phraseTokens: string[], maxGap = 3): PhraseHit | null {
   if (phraseTokens.length === 0) return null;
   for (let s = 0; s < inputTokens.length; s++) {
@@ -290,11 +306,16 @@ export function findPhrase(inputTokens: string[], phraseTokens: string[], maxGap
     let ok = true;
     for (let p = 1; p < phraseTokens.length; p++) {
       let found = -1;
-      for (let k = pos + 1; k <= Math.min(inputTokens.length - 1, pos + 1 + maxGap); k++) {
+      let gap = 0;
+      for (let k = pos + 1; k < inputTokens.length; k++) {
         if (tokenMatches(inputTokens[k], phraseTokens[p])) {
           found = k;
           break;
         }
+        // "but" / "fine" end the clause: "pet theek hai lekin sar mein dard" is not stomach pain
+        if (isBreak(inputTokens[k])) break;
+        // duration / intensity words ("teen din se bahut tez") don't count as unrelated
+        if (!isFiller(inputTokens[k]) && ++gap > maxGap) break;
       }
       if (found === -1) {
         ok = false;

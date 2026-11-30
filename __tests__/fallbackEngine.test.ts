@@ -165,3 +165,20 @@ describe('punctuation inside Indian-script sentences', () => {
     expect(r.ok && r.result.symptoms).toEqual(expect.arrayContaining(['headache', 'fever']));
   });
 });
+
+describe('long natural sentences', () => {
+  it('duration and severity words inside a complaint do not hide it', () => {
+    const cases: [string, string][] = [
+      ['mere daant mein teen din se bahut tez dard hai', 'Dentist'],
+      ['mere pet mein do hafte se bahut zyada dard ho raha hai', 'Gastroenterologist'],
+    ];
+    for (const [t, spec] of cases) {
+      const r = analyzeWithRules(t, 'hinglish');
+      expect(r.ok && r.result.specialist, t).toBe(spec);
+    }
+  });
+  it('"but / fine" ends a clause, so a healthy body part is not reported', () => {
+    const r = analyzeWithRules('pet theek hai lekin kal se sar mein dard', 'hinglish');
+    expect(r.ok && r.result.symptoms).toEqual(['headache']);
+  });
+});
