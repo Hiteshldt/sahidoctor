@@ -157,7 +157,7 @@ export default function SahiDoctorApp() {
     setSheet(null);
     setMessage(null);
     setChatOpen(true);
-    conv.start({ text: opts.text, listen: opts.listen && !!account.user && !!voice.mode });
+    conv.start({ text: opts.text, listen: opts.listen && !!voice.mode });
   };
   const closeChat = () => {
     conv.end();
@@ -175,7 +175,7 @@ export default function SahiDoctorApp() {
     setInstallEvt(null);
   };
 
-  /** Voice + booking need an account; everything else works logged out. */
+  /** Booking needs an account; talking and browsing work logged out. */
   const requireLogin = (fn: () => void) => {
     if (account.user) return fn();
     afterLogin.current = fn;
@@ -419,7 +419,7 @@ export default function SahiDoctorApp() {
             level={voice.level}
             canSpeak={!!voice.mode}
             suggestions={QUICK.slice(0, 6).map((q) => quickLabel(q, lang))}
-            onMic={() => requireLogin(conv.toggleMic)}
+            onMic={conv.toggleMic}
             onSend={conv.send}
             onClose={closeChat}
             onLanguage={() => setSheet('lang')}

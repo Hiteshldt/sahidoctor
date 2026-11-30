@@ -63,7 +63,9 @@ export function useConversation({ lang, setLang, analyze, tts, voice, onEmergenc
   const push = useCallback((turn: Omit<ChatTurn, 'id'>) => setTurns((prev) => [...prev, { ...turn, id: ++idRef.current }]), []);
 
   // `listen` and `handle` call each other (the hands-free loop), so reach them through refs.
-  const listenRef = useRef<() => void>(() => {});
+  const listenRef = useRef<(auto?: boolean) => void>(() => {});
+  /** true while the mic was reopened by the hands-free loop rather than by a tap */
+  const autoRef = useRef(false);
   const handleRef = useRef<(text: string, viaVoice: boolean) => void>(() => {});
 
   /** Bot line on screen + aloud; `then` runs when speech ends (e.g. reopen the mic). */
@@ -84,7 +86,7 @@ export function useConversation({ lang, setLang, analyze, tts, voice, onEmergenc
       const l = langRef.current;
       ctx.current.misses += 1;
       const again = viaVoice && ctx.current.misses < MAX_MISSES;
-      reply(t(key, l), speakText(key, l), l, again ? () => listenRef.current() : undefined, 'error');
+      reply(t(key, l), speakText(key, l), l, again ? () => listenRef.current(true) : undefined, 'error');
     },
     [reply],
   );
@@ -95,13 +97,16 @@ export function useConversation({ lang, setLang, analyze, tts, voice, onEmergenc
       if (err === 'low-confidence') return miss('noisy', true);
       if (err === 'no-speech') return miss('silence', false);
       setPhase('idle');
+      // Some phones only allow the mic from a tap: if the hands-free reopen is refused, just wait for a tap.
+      if (err === 'not-allowed' && autoRef.current) return setHandsFree(false);
       const key: StringKey = err === 'not-allowed' ? 'micBlocked' : err === 'network' || err === 'server' ? 'offline' : 'noVoice';
       push({ role: 'bot', text: t(key, l), kind: 'error' });
     },
     [miss, push],
   );
 
-  const listen = useCallback(() => {
+  const listen = useCallback((auto = false) => {
+    autoRef.current = auto;
     if (!voice.mode) {
       push({ role: 'bot', text: t('noVoice', langRef.current), kind: 'error' });
       return;
@@ -162,7 +167,7 @@ export function useConversation({ lang, setLang, analyze, tts, voice, onEmergenc
       if (q) {
         c.followUps += 1;
         const qSpeak = q === t('askDuration', l) ? speakText('askDuration', l) : q === t('askSeverity', l) ? speakText('askSeverity', l) : q;
-        return reply(`${heard.text} ${q}`, `${heard.speak} ${qSpeak}`, l, viaVoice ? () => listenRef.current() : undefined);
+        return reply(`${heard.text} ${q}`, `${heard.speak} ${qSpeak}`, l, viaVoice ? () => listenRef.current(true) : undefined);
       }
 
       push({ role: 'bot', text: heard.text });
@@ -188,7 +193,8 @@ export function useConversation({ lang, setLang, analyze, tts, voice, onEmergenc
       setPhase('idle');
       setHandsFree(false);
       if (opts.text) handleRef.current(opts.text, false);
-      else if (opts.listen) setTimeout(() => listenRef.current(), 250);
+      // start the mic synchronously, inside the user's tap — phones only show the permission prompt then
+      else if (opts.listen) listenRef.current(false);
     },
     [tts, voice],
   );
@@ -208,7 +214,7 @@ export function useConversation({ lang, setLang, analyze, tts, voice, onEmergenc
   const toggleMic = useCallback(() => {
     if (phase === 'listening') return voice.stop();
     if (phase === 'speaking') tts.stop();
-    listen();
+    listen(false);
   }, [listen, phase, tts, voice]);
 
   const send = useCallback((text: string) => handleRef.current(text, false), []);

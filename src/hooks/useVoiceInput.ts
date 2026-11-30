@@ -17,8 +17,11 @@ export interface VoiceCallbacks {
   onError: (err: VoiceError) => void;
 }
 
-const MIN_CONFIDENCE = 0.6;
-const SILENCE_TIMEOUT_MS = 6000;
+const MIN_CONFIDENCE = 0.45;
+const SILENCE_TIMEOUT_MS = 7000;
+/** after the patient stops talking, wait this long before treating the sentence as finished */
+const END_PAUSE_MS = 1500;
+const MAX_LISTEN_MS = 20000;
 
 function getRecognitionCtor(): (new () => SpeechRecognitionLike) | null {
   if (typeof window === 'undefined') return null;
@@ -88,7 +91,8 @@ export function useVoiceInput(serverSttAvailable: boolean) {
     const rec = new Ctor();
     recRef.current = rec;
     rec.lang = lang;
-    rec.continuous = false;
+    // keep listening through short pauses (people think mid-sentence); we decide when they're done
+    rec.continuous = true;
     rec.interimResults = true;
     rec.maxAlternatives = 1;
 
@@ -96,26 +100,40 @@ export function useVoiceInput(serverSttAvailable: boolean) {
     let finalConfidence = 1;
     let gotAnything = false;
     let errored = false;
+    let endTimer: ReturnType<typeof setTimeout> | undefined;
     const silenceTimer = setTimeout(() => {
       if (!gotAnything) rec.abort();
     }, SILENCE_TIMEOUT_MS);
+    const capTimer = setTimeout(() => rec.stop(), MAX_LISTEN_MS);
+    const clearTimers = () => {
+      clearTimeout(silenceTimer);
+      clearTimeout(capTimer);
+      clearTimeout(endTimer);
+    };
 
     rec.onresult = (e) => {
       gotAnything = true;
+      // results hold the whole utterance so far — rebuild it each time
+      let fin = '';
       let live = '';
+      let conf = 1;
       for (let i = 0; i < e.results.length; i++) {
         const r = e.results[i];
         if (r.isFinal) {
-          finalText = (finalText + ' ' + r[0].transcript).trim();
+          fin = (fin + ' ' + r[0].transcript).trim();
           // Chrome on Android reports confidence 0 = "unknown", not "bad"
-          if (r[0].confidence > 0) finalConfidence = Math.min(finalConfidence, r[0].confidence);
+          if (r[0].confidence > 0) conf = Math.min(conf, r[0].confidence);
         } else live += r[0].transcript;
       }
-      setInterim((finalText + ' ' + live).trim());
+      finalText = fin.replace(/\s+/g, ' ');
+      finalConfidence = conf;
+      setInterim((fin + ' ' + live).trim());
+      clearTimeout(endTimer);
+      endTimer = setTimeout(() => rec.stop(), live ? END_PAUSE_MS + 700 : END_PAUSE_MS);
     };
     rec.onerror = (e) => {
       errored = true;
-      clearTimeout(silenceTimer);
+      clearTimers();
       setListening(false);
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') cb.onError('not-allowed');
       else if (e.error === 'network') cb.onError('network');
@@ -123,7 +141,7 @@ export function useVoiceInput(serverSttAvailable: boolean) {
       else cb.onError('no-speech');
     };
     rec.onend = () => {
-      clearTimeout(silenceTimer);
+      clearTimers();
       setListening(false);
       recRef.current = null;
       if (errored) return;
