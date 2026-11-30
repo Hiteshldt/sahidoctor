@@ -40,6 +40,7 @@ interface SpeechRecognitionLike {
   onresult: ((e: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string; confidence: number }> & { isFinal: boolean }> }) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
+  onaudiostart?: (() => void) | null;
 }
 
 function pickMime(): string {
@@ -101,9 +102,17 @@ export function useVoiceInput(serverSttAvailable: boolean) {
     let gotAnything = false;
     let errored = false;
     let endTimer: ReturnType<typeof setTimeout> | undefined;
-    const silenceTimer = setTimeout(() => {
-      if (!gotAnything) rec.abort();
-    }, SILENCE_TIMEOUT_MS);
+    /** everything heard so far, final or not — Android often ends without a "final" result */
+    let lastHeard = '';
+    // The silence clock starts when the mic is actually live — not while the permission prompt is open.
+    let silenceTimer: ReturnType<typeof setTimeout> | undefined;
+    const armSilence = () => {
+      clearTimeout(silenceTimer);
+      silenceTimer = setTimeout(() => {
+        if (!gotAnything) rec.abort();
+      }, SILENCE_TIMEOUT_MS);
+    };
+    rec.onaudiostart = armSilence;
     const capTimer = setTimeout(() => rec.stop(), MAX_LISTEN_MS);
     const clearTimers = () => {
       clearTimeout(silenceTimer);
@@ -126,6 +135,7 @@ export function useVoiceInput(serverSttAvailable: boolean) {
         } else live += r[0].transcript;
       }
       finalText = fin.replace(/\s+/g, ' ');
+      lastHeard = (fin + ' ' + live).replace(/\s+/g, ' ').trim();
       finalConfidence = conf;
       setInterim((fin + ' ' + live).trim());
       clearTimeout(endTimer);
@@ -134,6 +144,8 @@ export function useVoiceInput(serverSttAvailable: boolean) {
     rec.onerror = (e) => {
       errored = true;
       clearTimers();
+      // words already heard win over a trailing error — onend will hand them over
+      if (lastHeard && e.error !== 'not-allowed' && e.error !== 'service-not-allowed') return;
       setListening(false);
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') cb.onError('not-allowed');
       else if (e.error === 'network') cb.onError('network');
@@ -144,13 +156,18 @@ export function useVoiceInput(serverSttAvailable: boolean) {
       clearTimers();
       setListening(false);
       recRef.current = null;
-      if (errored) return;
+      if (errored && !lastHeard) return;
+      if (!finalText && lastHeard) return cb.onFinal(lastHeard); // ended before finalising — use what we heard
       if (!finalText) return cb.onError('no-speech');
       if (finalConfidence < MIN_CONFIDENCE) return cb.onError('low-confidence');
       cb.onFinal(finalText);
     };
     setInterim('');
     setListening(true);
+    // browsers without onaudiostart still get a silence limit (with time for the permission prompt)
+    silenceTimer = setTimeout(() => {
+      if (!gotAnything) rec.abort();
+    }, SILENCE_TIMEOUT_MS + 8000);
     try {
       rec.start();
     } catch {

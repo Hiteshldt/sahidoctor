@@ -29,7 +29,7 @@ export const MEDICAL_GLOSSARY: GlossaryEntry[] = [
   { id: 'acid_reflux', phrases: ['khatti dakar', 'khatte dakar', 'khatti dakaar', 'acidity', 'acid reflux', 'heartburn', 'खट्टी डकार', 'एसिडिटी'], clinical: 'acid reflux / sour belching', hi: 'खट्टी डकार', hinglish: 'khatti dakar', body_area: 'stomach', category: 'stomach_acidity' },
   { id: 'epigastric_burning', phrases: ['pet mein jalan', 'pet jalan', 'pet mein jalan hoti', 'stomach burning', 'burning in stomach', 'पेट में जलन'], clinical: 'epigastric burning', hi: 'पेट में जलन', hinglish: 'pet mein jalan', body_area: 'stomach', category: 'stomach_acidity' },
   { id: 'bloating', phrases: ['gas banti', 'gas ban rahi', 'pet phool', 'pet mein gas', 'bloating', 'gas problem', 'गैस बनती', 'पेट फूल'], clinical: 'flatulence / bloating', hi: 'पेट में गैस', hinglish: 'pet mein gas', body_area: 'stomach', category: 'stomach_pain' },
-  { id: 'abdominal_pain', phrases: ['pet dard', 'pet mein dard', 'pet mein marod', 'stomach pain', 'stomach ache', 'abdominal pain', 'tummy pain', 'पेट दर्द', 'पेट में दर्द', 'stomach hurts', 'tummy hurts', 'belly pain', 'stomach is paining'], clinical: 'abdominal pain', hi: 'पेट में दर्द', hinglish: 'pet mein dard', body_area: 'stomach', category: 'stomach_pain' },
+  { id: 'abdominal_pain', phrases: ['pet dard', 'pet mein dard', 'pet mein marod', 'stomach pain', 'stomach ache', 'abdominal pain', 'tummy pain', 'पेट दर्द', 'पेट में दर्द', 'stomach hurts', 'tummy hurts', 'belly pain', 'stomach is paining', 'pet kharab', 'pet kharaab', 'upset stomach', 'stomach upset', 'पेट खराब'], clinical: 'abdominal pain', hi: 'पेट में दर्द', hinglish: 'pet mein dard', body_area: 'stomach', category: 'stomach_pain' },
   { id: 'vomiting', phrases: ['ulti', 'ultiyan', 'ji machal', 'jee michla', 'vomiting', 'vomit', 'nausea', 'उल्टी', 'जी मिचला'], clinical: 'nausea / vomiting', hi: 'उल्टी', hinglish: 'ulti', body_area: 'stomach', category: 'stomach_pain' },
   { id: 'diarrhea', phrases: ['dast', 'loose motion', 'patla potty', 'diarrhea', 'diarrhoea', 'दस्त', 'लूज़ मोशन'], clinical: 'diarrhoea', hi: 'दस्त', hinglish: 'dast', body_area: 'stomach', category: 'stomach_pain' },
   { id: 'constipation', phrases: ['kabz', 'kabj', 'pet saaf nahi', 'constipation', 'कब्ज़', 'कब्ज'], clinical: 'constipation', hi: 'कब्ज़', hinglish: 'kabz', body_area: 'stomach', category: 'stomach_pain' },
@@ -68,12 +68,12 @@ export const MEDICAL_GLOSSARY: GlossaryEntry[] = [
   { id: 'wheeze', phrases: ['seene mein ghar ghar', 'wheezing', 'asthma', 'दमा'], clinical: 'wheezing', hi: 'सीने में घरघराहट', hinglish: 'seene mein ghar-ghar', body_area: 'chest', category: 'breathing_mild' },
 
   // ── Eye ──
-  { id: 'red_eye', phrases: ['aankh laal', 'aankhen laal', 'aankh mein jalan', 'aankh se paani', 'red eye', 'eye redness', 'आंख लाल', 'आँख लाल'], clinical: 'red / watering eye', hi: 'आंख लाल होना', hinglish: 'aankh laal', body_area: 'eye', category: 'eye_problem' },
+  { id: 'red_eye', phrases: ['aankh laal', 'aankhen laal', 'aankh mein jalan', 'aankh se paani', 'red eye', 'eye redness', 'आंख लाल', 'आँख लाल', 'red eyes', 'eyes are red', 'eye is red', 'itchy eyes', 'eyes itch', 'eye itching', 'aankh mein khujli', 'आंख में खुजली', 'आंखों में खुजली', 'आंख में जलन'], clinical: 'red / watering eye', hi: 'आंख लाल होना', hinglish: 'aankh laal', body_area: 'eye', category: 'eye_problem' },
   { id: 'blurred_vision', phrases: ['dhundla dikh', 'dhundhla', 'kam dikhta', 'saaf nahi dikhta', 'blurred vision', 'blurry vision', 'धुंधला दिख', 'कम दिखता'], clinical: 'blurred vision', hi: 'धुंधला दिखना', hinglish: 'dhundla dikhna', body_area: 'eye', category: 'eye_problem' },
   { id: 'eye_pain', phrases: ['aankh mein dard', 'eye pain', 'आंख में दर्द', 'eye hurts', 'eyes hurt', 'eyes are paining'], clinical: 'eye pain', hi: 'आंख में दर्द', hinglish: 'aankh mein dard', body_area: 'eye', category: 'eye_problem' },
 
   // ── Urinary ──
-  { id: 'dysuria', phrases: ['peshab mein jalan', 'pesaab mein jalan', 'urine mein jalan', 'burning urine', 'burning urination', 'पेशाब में जलन'], clinical: 'dysuria (burning micturition)', hi: 'पेशाब में जलन', hinglish: 'peshab mein jalan', body_area: 'urinary', category: 'urinary' },
+  { id: 'dysuria', phrases: ['peshab mein jalan', 'pesaab mein jalan', 'urine mein jalan', 'burning urine', 'burning urination', 'पेशाब में जलन', 'burning while urinating', 'burning when urinating', 'pain while urinating', 'pain when urinating', 'peshab karte samay jalan', 'पेशाब करते समय जलन'], clinical: 'dysuria (burning micturition)', hi: 'पेशाब में जलन', hinglish: 'peshab mein jalan', body_area: 'urinary', category: 'urinary' },
   { id: 'frequency', phrases: ['baar baar peshab', 'bar bar peshab', 'frequent urination', 'बार बार पेशाब'], clinical: 'increased urinary frequency', hi: 'बार-बार पेशाब', hinglish: 'baar-baar peshab', body_area: 'urinary', category: 'urinary' },
   { id: 'kidney_stone', phrases: ['pathri', 'kidney stone', 'पथरी'], clinical: 'flank pain (patient reports stone)', hi: 'पथरी', hinglish: 'pathri', body_area: 'urinary', category: 'urinary' },
 
@@ -82,7 +82,7 @@ export const MEDICAL_GLOSSARY: GlossaryEntry[] = [
   { id: 'pregnancy', phrases: ['pregnant', 'garbh', 'pregnancy', 'गर्भ', 'प्रेग्नेंट'], clinical: 'pregnancy-related concern', hi: 'गर्भावस्था', hinglish: 'pregnancy', body_area: 'women_health', category: 'women_health' },
 
   // ── Mind ──
-  { id: 'anxiety', phrases: ['tension rehti', 'man udaas', 'udaasi', 'dar lagta', 'anxiety', 'depression', 'stress', 'उदासी', 'तनाव'], clinical: 'low mood / anxiety', hi: 'उदासी या तनाव', hinglish: 'udaasi / tension', body_area: 'mind', category: 'mental_health' },
+  { id: 'anxiety', phrases: ['tension rehti', 'man udaas', 'udaasi', 'dar lagta', 'anxiety', 'depression', 'stress', 'उदासी', 'तनाव', 'anxious', 'feel anxious', 'panic', 'ghabrahat', 'ghabrahat hoti', 'bechaini', 'घबराहट', 'बेचैनी', 'टेंशन'], clinical: 'low mood / anxiety', hi: 'उदासी या तनाव', hinglish: 'udaasi / tension', body_area: 'mind', category: 'mental_health' },
 
   // ── Teeth ──
   { id: 'toothache', phrases: ['daant dard', 'daant mein dard', 'daad dard', 'daad mein dard', 'toothache', 'tooth pain', 'teeth pain', 'cavity', 'keeda laga', 'दांत में दर्द', 'दांत दर्द', 'दाढ़ में दर्द', 'tooth hurts', 'teeth hurt', 'tooth ache', 'tooth is paining', 'my tooth'], clinical: 'toothache', hi: 'दांत में दर्द', hinglish: 'daant mein dard', body_area: 'teeth', category: 'dental' },
@@ -106,7 +106,10 @@ export const MEDICAL_GLOSSARY: GlossaryEntry[] = [
   // ── General ──
   { id: 'fever', phrases: ['bukhar', 'bukhaar', 'taap', 'fever', 'temperature', 'बुखार', 'ताप'], clinical: 'fever', hi: 'बुखार', hinglish: 'bukhar', body_area: 'general', category: 'general' },
   { id: 'fatigue', phrases: ['thakan', 'thakaan', 'kamzori', 'kamjori', 'weakness', 'fatigue', 'tired', 'थकान', 'कमज़ोरी', 'कमजोरी'], clinical: 'fatigue / generalised weakness', hi: 'थकान या कमज़ोरी', hinglish: 'thakan / kamzori', body_area: 'general', category: 'general' },
-  { id: 'insomnia', phrases: ['neend nahi aati', 'neend nahi', 'insomnia', 'can not sleep', 'नींद नहीं'], clinical: 'insomnia', hi: 'नींद नहीं आना', hinglish: 'neend nahi aana', body_area: 'general', category: 'general' },
+  { id: 'high_bp', phrases: ['bp high', 'high bp', 'bp badh', 'bp badha', 'bp zyada', 'blood pressure high', 'high blood pressure', 'hypertension', 'बीपी हाई', 'हाई बीपी', 'बीपी बढ़', 'ब्लड प्रेशर'], clinical: 'raised blood pressure (patient reports)', hi: 'बीपी बढ़ा हुआ', hinglish: 'BP high', body_area: 'general', category: 'general' },
+  { id: 'mouth_ulcer', phrases: ['muh mein chhale', 'munh mein chhale', 'muh ke chhale', 'chhale', 'mouth ulcer', 'mouth ulcers', 'मुंह में छाले', 'छाले'], clinical: 'oral ulcers', hi: 'मुंह में छाले', hinglish: 'munh mein chhale', body_area: 'general', category: 'general' },
+  { id: 'injury', phrases: ['chot lag', 'chot lagi', 'chot aa', 'gir ke chot', 'injury', 'injured', 'चोट लग', 'चोट आ'], clinical: 'minor injury (patient reports)', hi: 'चोट', hinglish: 'chot', body_area: 'bones_joints', category: 'joint_pain' },
+  { id: 'insomnia', phrases: ['neend nahi aati', 'neend nahi', 'insomnia', 'can not sleep', 'नींद नहीं', 'cannot sleep', "can't sleep", 'cant sleep', 'unable to sleep', 'trouble sleeping', 'नींद नहीं आती'], clinical: 'insomnia', hi: 'नींद नहीं आना', hinglish: 'neend nahi aana', body_area: 'general', category: 'general' },
   { id: 'body_ache', phrases: ['badan dard', 'sharir mein dard', 'body pain', 'body ache', 'बदन दर्द', 'शरीर में दर्द'], clinical: 'generalised body ache', hi: 'बदन दर्द', hinglish: 'badan dard', body_area: 'general', category: 'general' },
   { id: 'weight_loss', phrases: ['vajan kam', 'wajan ghat', 'weight loss', 'वज़न कम'], clinical: 'unintentional weight loss', hi: 'वज़न कम होना', hinglish: 'vajan kam hona', body_area: 'general', category: 'general' },
 

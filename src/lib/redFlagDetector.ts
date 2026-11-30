@@ -42,8 +42,11 @@ const RED_FLAGS: Record<EmergencyCategory, string[]> = {
   ],
   mental_health: [
     'jeena nahi chahta', 'jeena nahi chahti', 'marna chahta', 'marna chahti', 'khud ko khatam', 'atmahatya', 'khudkushi',
-    'suicide', 'kill myself', 'end my life',
-    'जीना नहीं चाहता', 'जीना नहीं चाहती', 'आत्महत्या', 'खुदकुशी', 'मरना चाहता',
+    'marne ka mann', 'marne ka man', 'mar jana chahta', 'mar jana chahti', 'mar jaana chahta', 'mar jaana chahti', 'khud ko maar',
+    'jaan de dunga', 'jaan de dungi', 'zindagi khatam', 'jeene ka mann nahi', 'khud ko nuksan',
+    'suicide', 'kill myself', 'end my life', 'want to die', 'wanna die', 'no reason to live', 'hurt myself', 'self harm',
+    'जीना नहीं चाहता', 'जीना नहीं चाहती', 'आत्महत्या', 'खुदकुशी', 'मरना चाहता', 'मरना चाहती', 'मरने का मन', 'मर जाना चाहता',
+    'मर जाना चाहती', 'खुद को मार', 'जान दे दूंगा', 'जान दे दूंगी', 'ज़िंदगी खत्म', 'जीने का मन नहीं',
   ],
   injury: ['accident ho gaya', 'sar pe chot', 'sir mein chot', 'bahut jal gaya', 'head injury', 'severe burn', 'एक्सीडेंट', 'सिर में चोट'],
 };
