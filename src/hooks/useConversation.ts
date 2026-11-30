@@ -6,7 +6,7 @@ import type { VoiceCallbacks, VoiceError } from './useVoiceInput';
 import { detectRedFlags } from '@/lib/redFlagDetector';
 import { heardLine } from '@/lib/fallbackEngine';
 import { speakText, SPEECH_LANG, STT_LANG, t, type StringKey } from '@/lib/i18n';
-import { META } from '@/lib/languages';
+import { followLanguage, META } from '@/lib/languages';
 
 /**
  * The talk-to-SahiDoctor conversation, hands-free:
@@ -145,7 +145,7 @@ export function useConversation({ lang, setLang, analyze, tts, voice, onEmergenc
       // The language follows the patient.
       const asked = langRef.current;
       const detected = res.result.detected_language;
-      const l: Language = detected && detected !== asked ? detected : asked;
+      const l = followLanguage(text, asked, detected);
       if (l !== langRef.current) {
         langRef.current = l;
         setLang(l);

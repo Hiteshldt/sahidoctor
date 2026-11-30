@@ -34,7 +34,7 @@ function QuickTile({ icon, title, sub, tone, onClick }: { icon: IconName; title:
     <button onClick={onClick} className={`group flex min-w-0 items-center gap-2.5 rounded-xl p-2.5 text-left lg:gap-3 transition hover:brightness-[.98] active:scale-[.98] lg:p-4 ${bg}`}>
       <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white lg:h-11 lg:w-11 ${fg}`}><Icon name={icon} className="h-5 w-5" /></span>
       <span className="min-w-0 flex-1">
-        <span className={`block truncate text-[14px] font-bold lg:text-[15px] ${tone === 'red' ? 'text-danger-ink' : 'text-ink'}`}>{title}</span>
+        <span className={`block text-[14px] font-bold leading-tight lg:truncate lg:text-[15px] ${tone === 'red' ? 'text-danger-ink' : 'text-ink'}`}>{title}</span>
         <span className="mt-0.5 block text-[11.5px] font-semibold leading-tight text-ink/55 lg:truncate lg:text-[11px] lg:uppercase lg:tracking-wide">{sub}</span>
       </span>
       <Icon name="right" className="hidden h-4 w-4 shrink-0 text-ink/40 transition group-hover:translate-x-0.5 lg:block" />
@@ -92,11 +92,11 @@ export default function HomeScreen(p: Props) {
           <img src="/illustrations/home-voice.webp" alt="" width={720} height={911} fetchPriority="high" className="h-full w-full object-cover object-[52%_40%]" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0a403b] via-[#0a403b]/35 to-transparent" />
         </div>
-        <div className="max-w-[78%] px-4 py-6 sm:max-w-[62%] sm:px-6 lg:max-w-[62%] lg:px-10 lg:py-12">
+        <div className="px-4 py-6 sm:px-6 lg:px-10 lg:py-12">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white/90">
             <Icon name="mic" className="h-3.5 w-3.5" /> {t('voiceFirst', lang)}
           </span>
-          <h1 className="mt-3 text-[26px] font-bold leading-[1.12] tracking-tight sm:text-[34px] lg:text-[42px]">{t('headline', lang)}</h1>
+          <h1 className="mt-3 max-w-[78%] text-[26px] sm:max-w-[62%] font-bold leading-[1.12] tracking-tight sm:text-[34px] lg:text-[42px]">{t('headline', lang)}</h1>
           <button ref={talkRef} onClick={p.onTalk} className="group mt-5 flex w-full max-w-[320px] items-center gap-3 rounded-full bg-white p-1.5 pr-4 text-left text-ink shadow-[0_14px_30px_-14px_rgba(0,0,0,.6)] transition active:scale-[.98] lg:mt-7">
             <span className="talk-glow relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#14b8a6_0%,#0e7c70_55%,#0a5c54_100%)] text-white">
               <Icon name="mic" className="h-5 w-5" strokeWidth={2.4} />

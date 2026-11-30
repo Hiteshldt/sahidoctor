@@ -50,3 +50,15 @@ export function detectScript(text: string): LanguageMeta['script'] {
   for (const [s, c] of counts) if (c > n) [best, n] = [s, c];
   return best;
 }
+
+/**
+ * Should the conversation switch to the language the engine detected?
+ * Only when it's unambiguous: a non-Latin script, or a sentence of 3+ words.
+ * Single romanised words ("bukhar", "khansi") read as English and must not flip a Hinglish chat.
+ */
+export function followLanguage(text: string, current: Language, detected: Language | null | undefined): Language {
+  if (!detected || detected === current) return current;
+  const nonLatin = /[^\u0000-\u024F\s\d\p{P}]/u.test(text);
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  return nonLatin || words >= 3 ? detected : current;
+}

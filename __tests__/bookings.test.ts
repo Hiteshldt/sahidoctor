@@ -26,3 +26,20 @@ describe('patient bookings', () => {
     expect(ownBookings(all, null)).toEqual([]);
   });
 });
+
+import { followLanguage } from '@/lib/languages';
+
+describe('conversation language switching', () => {
+  it('a single romanised word never flips a Hinglish chat to English', () => {
+    expect(followLanguage('bukhar', 'hinglish', 'english')).toBe('hinglish');
+    expect(followLanguage('khansi', 'hinglish', 'english')).toBe('hinglish');
+  });
+  it('a full sentence in another language switches', () => {
+    expect(followLanguage('my tooth hurts badly', 'hinglish', 'english')).toBe('english');
+    expect(followLanguage('teen din se pet mein dard', 'english', 'hinglish')).toBe('hinglish');
+  });
+  it('a non-Latin script switches even if short', () => {
+    expect(followLanguage('बुखार', 'english', 'hindi')).toBe('hindi');
+    expect(followLanguage('காய்ச்சல்', 'hinglish', 'tamil')).toBe('tamil');
+  });
+});
