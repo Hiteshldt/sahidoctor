@@ -1,6 +1,7 @@
 import 'server-only';
 import { AnalysisResultSchema, type AnalysisResult, type AnalyzeRequest } from '@/types';
 import { detectRedFlags, emergencyMessage } from './redFlagDetector';
+import { openRouterModel } from './llmModel';
 import { normaliseSpecialist, specialistLocal } from './specialties';
 
 export const SYSTEM_PROMPT = `You are a medical triage ROUTING assistant for Indian patients. You do NOT diagnose.
@@ -104,7 +105,7 @@ async function callOpenRouter(req: AnalyzeRequest): Promise<string> {
         'X-Title': 'SahiDoctor',
       },
       body: JSON.stringify({
-        model: process.env.OPENROUTER_MODEL || 'openrouter/free',
+        model: openRouterModel(),
         temperature: 0.1,
         response_format: { type: 'json_object' },
         messages: [

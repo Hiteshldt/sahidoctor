@@ -43,3 +43,14 @@ describe('conversation language switching', () => {
     expect(followLanguage('காய்ச்சல்', 'hinglish', 'tamil')).toBe('tamil');
   });
 });
+
+import { openRouterModel } from '@/lib/llmModel';
+
+describe('OpenRouter model guard', () => {
+  it('defaults to the free router', () => expect(openRouterModel({})).toBe('openrouter/free'));
+  it('keeps free models', () => expect(openRouterModel({ OPENROUTER_MODEL: 'meta-llama/llama-3.3-70b-instruct:free' })).toBe('meta-llama/llama-3.3-70b-instruct:free'));
+  it('never uses a paid model unless explicitly allowed', () => {
+    expect(openRouterModel({ OPENROUTER_MODEL: 'openai/gpt-4o' })).toBe('openrouter/free');
+    expect(openRouterModel({ OPENROUTER_MODEL: 'openai/gpt-4o', OPENROUTER_ALLOW_PAID: '1' })).toBe('openai/gpt-4o');
+  });
+});
