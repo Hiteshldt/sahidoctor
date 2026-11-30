@@ -151,3 +151,17 @@ describe('everyday English phrasing', () => {
     }
   });
 });
+
+describe('punctuation inside Indian-script sentences', () => {
+  it('still understands Hindi when words touch punctuation (the chat joins turns with ". ")', () => {
+    for (const t of ['सिर में दर्द. दो दिन से, बहुत तेज़', 'सिर में दर्द, दो दिन से', 'पेट में दर्द. तीन दिन से']) {
+      const r = analyzeWithRules(t, 'hindi');
+      expect(r.ok, t).toBe(true);
+      if (r.ok) expect(r.result.duration, t).not.toBeNull();
+    }
+  });
+  it('keeps every symptom across sentences', () => {
+    const r = analyzeWithRules('सिर में दर्द. बुखार', 'hindi');
+    expect(r.ok && r.result.symptoms).toEqual(expect.arrayContaining(['headache', 'fever']));
+  });
+});

@@ -152,7 +152,14 @@ export async function analyzeWithLlm(req: AnalyzeRequest, provider: LlmProvider)
   for (let attempt = 0; attempt < 2 && deadline - Date.now() > 2500; attempt++) {
     try {
       callBudgetMs = Math.max(1000, deadline - Date.now());
-      const raw = await call(req);
+      // the fetch timeout only covers the headers — cap the whole call (incl. reading a slow body) too
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const raw = await Promise.race([
+        call(req),
+        new Promise<never>((_, reject) => {
+          timer = setTimeout(() => reject(new Error('llm_timeout')), callBudgetMs);
+        }),
+      ]).finally(() => clearTimeout(timer));
       // free models sometimes wrap JSON in prose or code fences — take the outermost object
       const start = raw.indexOf('{');
       const end = raw.lastIndexOf('}');

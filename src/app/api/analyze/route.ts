@@ -30,8 +30,9 @@ export async function POST(request: Request) {
   // Hybrid: the offline rule engine answers instantly when it is confident;
   // the LLM is only consulted for sentences it can't place (or places ambiguously).
   const fast = analyzeWithRules(req.transcript, req.language);
-  const confident =
-    fast.ok && (fast.result.is_emergency || (fast.result.specialist !== 'General Physician' && fast.result.unclear_terms.length === 0) || fast.result.symptoms.length === 1);
+  // Confident = every word was understood, or there is just one symptom. Several clear symptoms that point
+  // to a General Physician (e.g. sore throat + fever) are a confident GP answer, not a reason to wait on an LLM.
+  const confident = fast.ok && (fast.result.is_emergency || fast.result.unclear_terms.length === 0 || fast.result.symptoms.length === 1);
   if (red.is_emergency || confident) {
     if (fast.ok) return NextResponse.json<AnalyzeResponse>({ ok: true, engine: 'rules', result: fast.result });
   }

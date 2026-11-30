@@ -168,7 +168,7 @@ src/
     partner.ts          partner roles, facilities and scoping
     quickProblems.ts    common problems (home tiles + chat suggestions)
   data/                 doctors.json (60 dummy doctors, 18 specialties), demoTranscripts.json
-__tests__/              119 unit tests (red flags, glossary, engine, schemas, doctors, slots, admin, partner roles, patient booking scope, 8 regional languages)
+__tests__/              121 unit tests (red flags, glossary, engine, schemas, doctors, slots, admin, partner roles, patient booking scope, 8 regional languages)
 docs/                   PRD, architecture, UI spec, pitch outline, risks
 ```
 

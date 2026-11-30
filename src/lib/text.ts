@@ -149,7 +149,8 @@ export function transliterate(text: string): string {
   if (!hasIndic(text)) return text;
   return toDevanagari(text.replace(/[\u200B-\u200D]/g, ''))
     .replace(/।|॥/g, '.')
-    .split(/(\s+)/)
+    // split on spaces AND punctuation, so "दर्द." or "दर्द," transliterate like "दर्द"
+    .split(/([^\p{L}\p{M}\p{N}]+)/u)
     .map((w) => (hasDevanagari(w) ? transliterateWord(w) : w))
     .join('');
 }
