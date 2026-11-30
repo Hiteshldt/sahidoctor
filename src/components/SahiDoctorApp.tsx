@@ -154,6 +154,7 @@ export default function SahiDoctorApp() {
   /** Open a fresh conversation: hands-free from a mic button, or seeded with a typed / demo / quick-problem message. */
   const openChat = (opts: { listen?: boolean; text?: string } = {}) => {
     tts.stop();
+    tts.unlock();
     setSheet(null);
     setMessage(null);
     setChatOpen(true);
@@ -419,7 +420,10 @@ export default function SahiDoctorApp() {
             level={voice.level}
             canSpeak={!!voice.mode}
             suggestions={QUICK.slice(0, 6).map((q) => quickLabel(q, lang))}
-            onMic={conv.toggleMic}
+            onMic={() => {
+              tts.unlock();
+              conv.toggleMic();
+            }}
             onSend={conv.send}
             onClose={closeChat}
             onLanguage={() => setSheet('lang')}

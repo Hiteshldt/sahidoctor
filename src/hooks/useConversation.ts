@@ -136,11 +136,8 @@ export function useConversation({ lang, setLang, analyze, tts, voice, onEmergenc
       setPhase('thinking');
       const c = ctx.current;
       const transcript = c.result ? `${c.transcript}. ${text}` : text;
-      const res = await analyze({
-        transcript,
-        language: langRef.current,
-        previous_context: c.result ? { symptoms: c.result.symptoms, duration: c.result.duration, severity: c.result.severity } : undefined,
-      });
+      const previous_context = c.result ? { symptoms: c.result.symptoms, duration: c.result.duration, severity: c.result.severity } : undefined;
+      let res = await analyze({ transcript, language: langRef.current, previous_context });
       if (!res.ok) return miss('notUnderstood', viaVoice);
       if (res.result.is_emergency) {
         setPhase('idle');
@@ -151,6 +148,11 @@ export function useConversation({ lang, setLang, analyze, tts, voice, onEmergenc
       const asked = langRef.current;
       const detected = res.result.detected_language;
       const l = followLanguage(text, asked, detected);
+      // Switched language: rebuild the answer in the new one (instant on the offline engine) so the card matches the chat.
+      if (l !== asked && res.engine === 'rules') {
+        const again = await analyze({ transcript, language: l, previous_context });
+        if (again.ok && !again.result.is_emergency) res = again;
+      }
       if (l !== langRef.current) {
         langRef.current = l;
         setLang(l);

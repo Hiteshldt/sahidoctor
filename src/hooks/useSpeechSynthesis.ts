@@ -168,6 +168,18 @@ export function useSpeechSynthesis(serverTts: boolean) {
     [serverTts, speakBrowser, stop],
   );
 
+  /** iPhones only allow speech after a tap: call this inside the tap that starts a conversation. */
+  const unlock = useCallback(() => {
+    if (!supported) return;
+    try {
+      const u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      window.speechSynthesis.speak(u);
+    } catch {
+      /* nothing to unlock */
+    }
+  }, [supported]);
+
   const [, setChoiceVersion] = useState(0);
   const voiceFor = useCallback((lang: string) => pickVoice(voices, lang), [voices]);
   const voiceOptions = useCallback((lang: string) => voicesForLang(voices, lang).slice(0, 6), [voices]);
@@ -180,5 +192,5 @@ export function useSpeechSynthesis(serverTts: boolean) {
     setChoiceVersion((n) => n + 1);
   }, []);
 
-  return { speak, stop, speaking, supported, voiceFor, voiceOptions, chooseVoice, voicesLoaded: voices.length > 0 };
+  return { speak, stop, unlock, speaking, supported, voiceFor, voiceOptions, chooseVoice, voicesLoaded: voices.length > 0 };
 }
